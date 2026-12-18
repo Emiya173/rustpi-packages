@@ -9,6 +9,22 @@ prepare = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prepare)
 
 
+class FFmpegSourceTests(unittest.TestCase):
+    def test_appends_source_and_checksum_after_trailing_upstream_patch(self):
+        upstream = ("source=(\n  ffmpeg\n  chromium.patch\n  vulkan.patch::https://example.invalid/vulkan\n)\n"
+                    "b2sums=('git' 'chromium' 'vulkan')\n")
+        recipe = prepare.append_ffmpeg_source(upstream, 'v4l2.patch', 'v4l2')
+        pairs = list(zip(prepare.array(recipe, 'source'), prepare.array(recipe, 'b2sums'), strict=True))
+        self.assertEqual(pairs, [('ffmpeg', 'git'), ('chromium.patch', 'chromium'),
+                                 ('vulkan.patch::https://example.invalid/vulkan', 'vulkan'),
+                                 ('v4l2.patch', 'v4l2')])
+
+    def test_rejects_mismatched_upstream_arrays(self):
+        with self.assertRaisesRegex(ValueError, 'different lengths'):
+            prepare.append_ffmpeg_source("source=(ffmpeg patch)\nb2sums=('git')\n",
+                                         'v4l2.patch', 'v4l2')
+
+
 class FFmpegVersionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

@@ -223,6 +223,18 @@ def ffmpeg_package_version(recipe, epoch, version, release, previous):
     return candidate, prefix + str(revision)
 
 
+def append_ffmpeg_source(recipe, source, checksum):
+    sources, sums = array(recipe, 'source'), array(recipe, 'b2sums')
+    if len(sources) != len(sums):
+        raise ValueError('FFmpeg source and b2sums arrays have different lengths')
+    for name, entry in [('source', f'  {source}\n'), ('b2sums', f"\n        '{checksum}'")]:
+        match = re.search(r'^' + name + r'=\((.*?)\)', recipe, re.M | re.S)
+        end = match.end() - 1
+        separator = '\n' if name == 'source' and recipe[end - 1] != '\n' else ''
+        recipe = recipe[:end] + separator + entry + recipe[end:]
+    return recipe
+
+
 def ffmpeg(previous=None):
     recipe, base, upstream, commit = snapshot('extra/ffmpeg', 'ffmpeg')
     version, release = scalar(recipe, 'pkgver'), scalar(recipe, 'pkgrel')
@@ -240,7 +252,6 @@ def ffmpeg(previous=None):
         ('  libudev.so\n', '  libudev.so\n'),
         ('  libavcodec.so\n', '  "ffmpeg-rustpi=${pkgver}"\n  libavcodec.so\n'),
         ('  systemd-libs\n', '  systemd-libs\n'),
-        (f'  {chromium}\n', f'  {chromium}\n  0002-v4l2-request-rustpi.patch\n'),
         (f'  git apply -3 ../{chromium}\n',
          f'  git apply -3 ../{chromium}\n  git apply --check ../0002-v4l2-request-rustpi.patch\n  git apply ../0002-v4l2-request-rustpi.patch\n'),
         ('    --enable-libdrm \\\n', '    --enable-libdrm \\\n    --enable-libudev \\\n    --enable-v4l2-request \\\n    --extra-version=emiya-rustpi \\\n'),
@@ -260,9 +271,7 @@ def ffmpeg(previous=None):
         assert '  git\n' in recipe
         recipe = recipe.replace('  git\n', '  git\n  glslang\n', 1)
     custom_sum = hashlib.blake2b((package / '0002-v4l2-request-rustpi.patch').read_bytes()).hexdigest()
-    match = re.search(r'^b2sums=\((.*?)\)', recipe, re.M | re.S)
-    assert match
-    recipe = recipe[:match.end()-1] + f"\n        '{custom_sum}'" + recipe[match.end()-1:]
+    recipe = append_ffmpeg_source(recipe, '0002-v4l2-request-rustpi.patch', custom_sum)
     recipe, package_version = ffmpeg_package_version(recipe, scalar(recipe, 'epoch'), version, release, previous or {})
     (package / 'PKGBUILD').write_text(recipe)
     return {'alarm_commit': commit, 'version': package_version}
