@@ -22,7 +22,7 @@
     }
   },
   "ffmpeg": {
-    "alarm_commit": "c5cc7cda85eb87dbaef8f3a377bc2fc98547649c",
-    "version": "2:9.1-1.2"
+    "alarm_commit": "25f8bf61677e25932d9d5ca9aa01e93d283f9db8",
+    "version": "2:9.1-4.2"
   }
 }
