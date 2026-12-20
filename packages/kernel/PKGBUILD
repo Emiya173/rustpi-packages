@@ -1,13 +1,13 @@
 # ALARM kernel + USB-C DP + matching headers and RKNN-compatible NPU driver.
-# ALARM source commit: bdba8d264402b19c4eea73dbe346f62c4abe7b24
+# ALARM source commit: 425e6a4709274a0ee8a42202c1240a5cc83ba968
 pkgbase=linux-aarch64-emiya-rustpi
 pkgname=("$pkgbase" "$pkgbase-headers" "$pkgbase-rknpu")
-pkgver=7.3.8
-pkgrel=2.3
+pkgver=7.3.10
+pkgrel=1.3
 _srcname=linux-7.3
-_stable_patch='patch-7.3.8.xz'
-_expected_version=7.3.8
-_expected_release=7.3.8-2.3-aarch64-emiya-rustpi
+_stable_patch='patch-7.3.10.xz'
+_expected_version=7.3.10
+_expected_release=7.3.10-1.3-aarch64-emiya-rustpi
 _dp_kernel_series=7.3
 _rknpu_commit=a6bcdb120b8a21255c6520f0504a13a5d37b9045
 arch=('aarch64')
@@ -15,10 +15,10 @@ url='https://archlinuxarm.org/packages/aarch64/linux-aarch64'
 license=('GPL-2.0-only')
 makedepends=('bc' 'dtc' 'pahole' 'python' 'kmod' 'flex' 'bison' 'openssl' 'libelf')
 options=(!strip !debug !lto !buildflags)
-noextract=('rustpi-dp.patch.xz' 'patch-7.3.8.xz')
+noextract=('rustpi-dp.patch.xz' 'patch-7.3.10.xz')
 source=(
   'https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz'
-  'https://www.kernel.org/pub/linux/kernel/v7.x/patch-7.3.8.xz'
+  'https://www.kernel.org/pub/linux/kernel/v7.x/patch-7.3.10.xz'
   '0001-arm64-dts-rockchip-disable-pwm0-on-rk3399-firefly.patch'
   '0002-pps-Compatibility-hack-should-be-X86-specific.patch'
   '0003-Revert-arm64-dts-rockchip-Move-rk3568-PCIe3-MSI-to-u.patch'
@@ -34,16 +34,16 @@ source=(
 )
 sha256sums=(
   '87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953'
-  '3ae93412aa342bc40fe1bc372308c435505c01b2e266b73c01f55d2ef801523c'
+  '433a91c26996e24831ce8524a755ead152493adc8e3c50398b709775dd53d444'
   '3cc4e31aef52c091b86609f2750069cad44a089c3b9228585d2375b72967d076'
   'b0ac7e7828601b034c5f82cf5d0bf7a0fdc67fc79644fc4ebd2ac20c167c13a7'
   '9b7bbd201e08602a829fb1293541764863dddcc4f046e5befd801a9af78ca9e9'
   'ca9adf0aed11a8b2372998477cc9e91ea3564cef7066d6ddc4fd0007dbe5d4e5'
   '9884639546f2d7612518ba8e4d0b01ca2c5f919370059f2c71542a7adc031901'
   'f656e5aa590e043f9adf4010e9e01440511a6cf4d4417bce79fffa60dfd80a04'
-  '8ae884315cb3e8cbb134d264247b9204f9a42803708b5ff36dc844b41447cf09'
-  '0b7bdea19ce59cfa2b497601f7bd7853df34e7e9c8ee62e2673903e2333e1057'
-  'ed79f8690417790c30eb1c1bccedf23411cd643631242409ad1ddc8e75d7e379'
+  'b5f16d79c823dbd34db3e38cd1f97b7a3a7f494349b476a4d08783703d37d8f0'
+  '14dea66681c7532578e5e0d6c585e5c053aca331424def6fdd0acd8550a467a7'
+  '820213a67481ea282bb237d9093de85cc715dbe3ae3cfb006507244e668ea157'
   '9f30de630bdfd9bbbfb2f4914acc0cacfe55e3ffdd8a468ddeb65637adfc3037'
   '3d726bea912f5e3966d29d0af9fe73c0fa42ba981a7fdbbd9735b0a3980c3abb'
   'de4964dad8b6fb6b981d98e21b100259e8ed297e7242922529849cdd02609698'
@@ -158,6 +158,6 @@ package_linux-aarch64-emiya-rustpi-rknpu() {
   install -Dm644 "$srcdir/rk3588-rknn-core-$_rknpu_commit/rknpu.ko" "$pkgdir/usr/lib/modules/$kver/updates/rknpu.ko"
   install -Dm644 "$srcdir/60-rustpi-rknpu.conf" "$pkgdir/usr/lib/modprobe.d/60-rustpi-rknpu.conf"
   install -Dm644 "$srcdir/60-rustpi-rknpu-load.conf" "$pkgdir/usr/lib/modules-load.d/60-rustpi-rknpu.conf"
-  printf 'ALARM commit: bdba8d264402b19c4eea73dbe346f62c4abe7b24\nRKNPU commit: %s\nKernel release: %s\n' "$_rknpu_commit" "$kver" |
+  printf 'ALARM commit: 425e6a4709274a0ee8a42202c1240a5cc83ba968\nRKNPU commit: %s\nKernel release: %s\n' "$_rknpu_commit" "$kver" |
     install -Dm644 /dev/stdin "$pkgdir/usr/share/doc/$pkgbase-rknpu/BUILD-INFO"
 }
