@@ -29,6 +29,26 @@ class InputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare.kernel_source_plan('7.3.1', 'linux-7.2', [base + 'linux-7.2.tar.xz'])
 
+    def test_kernel_checksums_accept_both_formats_and_prefer_sha256(self):
+        import hashlib
+        data = b'kernel'
+        for alg in ('md5', 'sha256'):
+            value = hashlib.new(alg, data).hexdigest()
+            recipe = f'{alg}sums=("{value}")'
+            algorithm, checksums = prepare.kernel_checksums(recipe, ['kernel'])
+            self.assertEqual((algorithm, checksums), (alg, [value]))
+            prepare.verify_kernel_checksum(data, checksums[0], algorithm, 'kernel')
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                prepare.verify_kernel_checksum(b'wrong', checksums[0], algorithm, 'kernel')
+        both = f'md5sums=("{"a"*32}")\nsha256sums=("{"b"*64}")'
+        self.assertEqual(prepare.kernel_checksums(both, ['kernel']), ('sha256', ['b'*64]))
+
+    def test_kernel_checksums_reject_bad_inputs(self):
+        for recipe in ('sha256sums=("SKIP")', 'sha256sums=("a")',
+                       'sha256sums=()', 'md5sums=()', ''):
+            with self.assertRaises(ValueError):
+                prepare.kernel_checksums(recipe, ['kernel'])
+
     def test_kernel_release_includes_zero_sublevel(self):
         for version, pkgrel, expected in (
             ('7.3', '1', '7.3.0-1'),

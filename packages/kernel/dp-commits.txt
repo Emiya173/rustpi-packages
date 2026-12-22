@@ -1,3 +1,12 @@
+Linux 7.4 rebase (2026-12-22)
+Baseline: Linux 7.4 + ALARM 4f06f373a335e55326bd15e3975680e982816314.
+Three-way rebase from the prepared Linux 7.3.10 overlay. The USBDP
+binding and Kconfig changes are upstream; preserve the downstream
+hardware/software mode state, DWC3 reset notifier, Type-C lane modes,
+and board graph. The PHY retains the previous output except for the
+new upstream allocation helpers. In dw-dp.c keep the 7.4 allocation
+helper and downstream bridge setup with a single early IRQ request.
+
 Linux 7.3.10 Type-C mux rebase (2026-12-20)
 Baseline: Linux 7.3 plus patch-7.3.10 and ALARM commit
 425e6a4709274a0ee8a42202c1240a5cc83ba968. Stable already initializes

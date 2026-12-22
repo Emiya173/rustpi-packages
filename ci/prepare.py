@@ -127,14 +127,31 @@ def verify_kernel_archive(data, signature):
         raise ValueError('Kernel archive was not signed by a pinned stable release developer')
 
 
+def kernel_checksums(recipe, source_names):
+    # ALARM switched to SHA-256 in Linux 7.4. Prefer the stronger digest
+    # when both arrays exist, and reject malformed or missing values.
+    algorithm = 'sha256' if re.search(r'^sha256sums=\(', recipe, re.M) else 'md5'
+    checksums = array(recipe, algorithm + 'sums')
+    length = hashlib.new(algorithm).digest_size * 2
+    if len(source_names) != len(checksums):
+        raise ValueError('Kernel source/checksum count mismatch')
+    if any(not re.fullmatch(r'[0-9a-fA-F]{'+str(length)+'}', value) for value in checksums):
+        raise ValueError('Invalid kernel source checksum')
+    return algorithm, [value.lower() for value in checksums]
+
+
+def verify_kernel_checksum(data, expected, algorithm, name):
+    if hashlib.new(algorithm, data).hexdigest() != expected:
+        raise ValueError(f'Kernel source checksum mismatch: {name}')
+
+
 def kernel():
     recipe, base, upstream, commit = snapshot('core/linux-aarch64', 'kernel')
     version, release, source_name = (scalar(recipe, n) for n in ('pkgver', 'pkgrel', '_srcname'))
     template = (ROOT / 'ci/kernel.PKGBUILD.in').read_text()
     check_kernel_series(version, scalar(template, '_dp_kernel_series'))
     source_names = array(recipe, 'source')
-    checksums = array(recipe, 'md5sums')
-    assert len(source_names) == len(checksums)
+    algorithm, checksums = kernel_checksums(recipe, source_names)
     package = ROOT / 'packages/kernel'
     # Only explicitly supported input kinds are accepted. A changed upstream
     # recipe structure fails rather than silently omitting a new kernel patch.
@@ -146,7 +163,7 @@ def kernel():
     hashes = {}
     for name in patches + ['config']:
         data = get(base + name)
-        assert hashlib.md5(data).hexdigest() == checksums[source_names.index(name)], name
+        verify_kernel_checksum(data, checksums[source_names.index(name)], algorithm, name)
         (upstream / name).write_bytes(data)
         (package / name).write_bytes(data)
         hashes[name] = sha(data)
@@ -169,7 +186,7 @@ def kernel():
                             'url': url, 'signature_url': signature_url,
                             'signature_sha256': sha(signature), 'signer': signer}
         else:
-            assert hashlib.md5(data).hexdigest() == downloads[url], url
+            verify_kernel_checksum(data, downloads[url], algorithm, url)
         urls.append((url, sha(data)))
     if not fallback:
         (upstream / 'kernel-source.tar.sign').unlink(missing_ok=True)
