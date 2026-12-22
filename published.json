@@ -1,10 +1,10 @@
 {
-  "release": "repo-20261221T063837Z",
+  "release": "repo-20261222T090018Z",
   "manifest": {
     "schema": 1,
     "repository": "Emiya173/rustpi-packages",
     "fingerprint": "936E1ED81F1B219DA3F4D2260BBC591DA9D66626",
-    "created": "2026-12-21T06:38:36.621177+00:00",
+    "created": "2026-12-22T09:00:17.900531+00:00",
     "packages": {
       "emiya-rustpi-keyring": {
         "name": "emiya-rustpi-keyring",
@@ -134,11 +134,11 @@
       },
       "linux-aarch64-emiya-rustpi": {
         "name": "linux-aarch64-emiya-rustpi",
-        "version": "7.3.10-2.3",
+        "version": "7.4-1.3",
         "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-7.3.10-2.3-aarch64.pkg.tar.zst",
-        "sha256": "d39411119999015ba7897018a2995af5a412eb4778820592cb9699327fb37483",
-        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
+        "file": "linux-aarch64-emiya-rustpi-7.4-1.3-aarch64.pkg.tar.zst",
+        "sha256": "e577d131d1739d16596f30a2137312e94541b0ac317551489eef5638d75c2a2a",
+        "recipe_sha256": "dcc191d25e5c9b2eb3ab9a6d989e1802104274f6b0ec6ae69b8473ef0674269d",
         "origin": "github-actions",
         "dependencies": [
           "coreutils",
@@ -148,27 +148,27 @@
       },
       "linux-aarch64-emiya-rustpi-headers": {
         "name": "linux-aarch64-emiya-rustpi-headers",
-        "version": "7.3.10-2.3",
+        "version": "7.4-1.3",
         "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-headers-7.3.10-2.3-aarch64.pkg.tar.zst",
-        "sha256": "74a1941c75fc7fd6f1f95e15b835d0409497b8c86cc996f7a00d3d0ec8f359c2",
-        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
+        "file": "linux-aarch64-emiya-rustpi-headers-7.4-1.3-aarch64.pkg.tar.zst",
+        "sha256": "86a8a3968a44700430942082554681a7053165f02d59819a3bcc14f8b185caf6",
+        "recipe_sha256": "dcc191d25e5c9b2eb3ab9a6d989e1802104274f6b0ec6ae69b8473ef0674269d",
         "origin": "github-actions",
         "dependencies": [
-          "linux-aarch64-emiya-rustpi=7.3.10-2.3",
+          "linux-aarch64-emiya-rustpi=7.4-1.3",
           "glibc"
         ]
       },
       "linux-aarch64-emiya-rustpi-rknpu": {
         "name": "linux-aarch64-emiya-rustpi-rknpu",
-        "version": "7.3.10-2.3",
+        "version": "7.4-1.3",
         "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-rknpu-7.3.10-2.3-aarch64.pkg.tar.zst",
-        "sha256": "7506ded312df04000dfbc88ba8f746561c370ba917985f0587e8ee775a01a3fa",
-        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
+        "file": "linux-aarch64-emiya-rustpi-rknpu-7.4-1.3-aarch64.pkg.tar.zst",
+        "sha256": "10b001c24befa692720c89c0e31f68c92ef4a6f8ea44ef4318d49a81dcbdf348",
+        "recipe_sha256": "dcc191d25e5c9b2eb3ab9a6d989e1802104274f6b0ec6ae69b8473ef0674269d",
         "origin": "github-actions",
         "dependencies": [
-          "linux-aarch64-emiya-rustpi=7.3.10-2.3",
+          "linux-aarch64-emiya-rustpi=7.4-1.3",
           "kmod"
         ]
       }
@@ -186,24 +186,23 @@
         "source": {}
       },
       "kernel": {
-        "recipe_sha256": "411cc496ae98f2e7c3021686ae05fdcc8d0704de5cfca74c682adb8c5ec022e9",
+        "recipe_sha256": "24b245c724cfef0ea13c7531a6e860136a062bee614778afebea684cc2f601f7",
         "source": {
-          "alarm_commit": "8040dbb4eb28f80326b39d1511297ecf08341e51",
-          "version": "7.3.10-2.3",
+          "alarm_commit": "4f06f373a335e55326bd15e3975680e982816314",
+          "version": "7.4-1.3",
           "rknpu_commit": "a6bcdb120b8a21255c6520f0504a13a5d37b9045",
-          "source_name": "linux-7.3",
+          "source_name": "linux-7.4",
           "sources": {
-            "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz": "87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953",
-            "https://www.kernel.org/pub/linux/kernel/v7.x/patch-7.3.10.xz": "433a91c26996e24831ce8524a755ead152493adc8e3c50398b709775dd53d444",
+            "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz": "59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6",
             "0001-arm64-dts-rockchip-disable-pwm0-on-rk3399-firefly.patch": "3cc4e31aef52c091b86609f2750069cad44a089c3b9228585d2375b72967d076",
             "0002-pps-Compatibility-hack-should-be-X86-specific.patch": "b0ac7e7828601b034c5f82cf5d0bf7a0fdc67fc79644fc4ebd2ac20c167c13a7",
             "0003-Revert-arm64-dts-rockchip-Move-rk3568-PCIe3-MSI-to-u.patch": "9b7bbd201e08602a829fb1293541764863dddcc4f046e5befd801a9af78ca9e9",
             "0004-serial-amba-pl011-add-arm-pl011-axi-binding-for-RP1.patch": "ca9adf0aed11a8b2372998477cc9e91ea3564cef7066d6ddc4fd0007dbe5d4e5",
-            "0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch": "9884639546f2d7612518ba8e4d0b01ca2c5f919370059f2c71542a7adc031901",
+            "0005-arm64-dts-rpi5-add-RP1-UART0-GPIO14-15-console.patch": "4360d3598c029c4b38cac470d64c463da2e2af3cecbd7f271e2f9f9cd82b4a4a",
             "0006-arm64-dts-rockchip-odroid-m2-fix-ethernet-tx-delays.patch": "f656e5aa590e043f9adf4010e9e01440511a6cf4d4417bce79fffa60dfd80a04",
-            "rustpi-dp.patch.xz": "b5f16d79c823dbd34db3e38cd1f97b7a3a7f494349b476a4d08783703d37d8f0",
-            "config": "d20f97a41b535085f9d4e3e408f67c38e4b8cc2d1e3e47111df07cba9208c2ce",
-            "dp-commits.txt": "820213a67481ea282bb237d9093de85cc715dbe3ae3cfb006507244e668ea157",
+            "rustpi-dp.patch.xz": "2a2c8f1b21fc1d6d4a406eb12fb2ffdf53f9ce70cb7c86eabd799ba1dfb31bef",
+            "config": "8de2c93e36cc588a398db72d2fddc0044690cffbdc23155a1c3a33ce71e0be5b",
+            "dp-commits.txt": "2e4feb6fb6fbc84601c7668b44b097efd867f30e211638e481524ad28408948a",
             "rknpu-a6bcdb120b8a21255c6520f0504a13a5d37b9045.tar.gz::https://codeload.github.com/lurenJBD/rk3588-rknn-core/tar.gz/a6bcdb120b8a21255c6520f0504a13a5d37b9045": "9f30de630bdfd9bbbfb2f4914acc0cacfe55e3ffdd8a468ddeb65637adfc3037",
             "60-rustpi-rknpu.conf": "3d726bea912f5e3966d29d0af9fe73c0fa42ba981a7fdbbd9735b0a3980c3abb",
             "60-rustpi-rknpu-load.conf": "de4964dad8b6fb6b981d98e21b100259e8ed297e7242922529849cdd02609698"
@@ -212,20 +211,6 @@
       }
     },
     "history": [
-      {
-        "name": "linux-aarch64-emiya-rustpi",
-        "version": "7.3.8-3.3",
-        "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-7.3.8-3.3-aarch64.pkg.tar.zst",
-        "sha256": "c02973cd34c45b123ccc07dc02fd0ec91f48aa41b05450cc35ec1fe3fe18cda2",
-        "recipe_sha256": "4b358ab191070b0dc3c040746e3b12d6c6eeeb5cd13171740ca4f47b095d032b",
-        "origin": "github-actions",
-        "dependencies": [
-          "coreutils",
-          "initramfs",
-          "kmod"
-        ]
-      },
       {
         "name": "linux-aarch64-emiya-rustpi",
         "version": "7.3.10-1.3",
@@ -241,16 +226,17 @@
         ]
       },
       {
-        "name": "linux-aarch64-emiya-rustpi-headers",
-        "version": "7.3.8-3.3",
+        "name": "linux-aarch64-emiya-rustpi",
+        "version": "7.3.10-2.3",
         "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-headers-7.3.8-3.3-aarch64.pkg.tar.zst",
-        "sha256": "8cb32e33ee86cd17fb76525eb620515b197854c4074a49fdbd4e197a71a20a57",
-        "recipe_sha256": "4b358ab191070b0dc3c040746e3b12d6c6eeeb5cd13171740ca4f47b095d032b",
+        "file": "linux-aarch64-emiya-rustpi-7.3.10-2.3-aarch64.pkg.tar.zst",
+        "sha256": "d39411119999015ba7897018a2995af5a412eb4778820592cb9699327fb37483",
+        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
         "origin": "github-actions",
         "dependencies": [
-          "linux-aarch64-emiya-rustpi=7.3.8-3.3",
-          "glibc"
+          "coreutils",
+          "initramfs",
+          "kmod"
         ]
       },
       {
@@ -267,16 +253,16 @@
         ]
       },
       {
-        "name": "linux-aarch64-emiya-rustpi-rknpu",
-        "version": "7.3.8-3.3",
+        "name": "linux-aarch64-emiya-rustpi-headers",
+        "version": "7.3.10-2.3",
         "arch": "aarch64",
-        "file": "linux-aarch64-emiya-rustpi-rknpu-7.3.8-3.3-aarch64.pkg.tar.zst",
-        "sha256": "3f99465fa00e7f52be5f7c52d75b80fa74bcb53588c64de58f627adc4586c84d",
-        "recipe_sha256": "4b358ab191070b0dc3c040746e3b12d6c6eeeb5cd13171740ca4f47b095d032b",
+        "file": "linux-aarch64-emiya-rustpi-headers-7.3.10-2.3-aarch64.pkg.tar.zst",
+        "sha256": "74a1941c75fc7fd6f1f95e15b835d0409497b8c86cc996f7a00d3d0ec8f359c2",
+        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
         "origin": "github-actions",
         "dependencies": [
-          "linux-aarch64-emiya-rustpi=7.3.8-3.3",
-          "kmod"
+          "linux-aarch64-emiya-rustpi=7.3.10-2.3",
+          "glibc"
         ]
       },
       {
@@ -289,6 +275,19 @@
         "origin": "github-actions",
         "dependencies": [
           "linux-aarch64-emiya-rustpi=7.3.10-1.3",
+          "kmod"
+        ]
+      },
+      {
+        "name": "linux-aarch64-emiya-rustpi-rknpu",
+        "version": "7.3.10-2.3",
+        "arch": "aarch64",
+        "file": "linux-aarch64-emiya-rustpi-rknpu-7.3.10-2.3-aarch64.pkg.tar.zst",
+        "sha256": "7506ded312df04000dfbc88ba8f746561c370ba917985f0587e8ee775a01a3fa",
+        "recipe_sha256": "a0f8f0967635584e6cacaa5a068c484971c9f563c6b1ade5b05ac322abd0a7ea",
+        "origin": "github-actions",
+        "dependencies": [
+          "linux-aarch64-emiya-rustpi=7.3.10-2.3",
           "kmod"
         ]
       },
@@ -510,10 +509,10 @@
     ],
     "recipes": {
       "file": "build-recipes.tar.gz",
-      "sha256": "f50c86c06a7a9091d813e0d2b32f3cd13d4ae689f781a767d4953574698e90f9"
+      "sha256": "8c47d7706881e31b0aeb23ddd4806eb68d0d89b7c9ad893b9cc1c2e0d0c127b6"
     },
-    "build_commit": "6102e6b8f98b5e400df96c92688696231f3484d1",
-    "build_run": "50737934790",
-    "publication_run": "50737934790"
+    "build_commit": "a474cd90bafb63201cea172eac77b26e4ee19cc7",
+    "build_run": "51006769695",
+    "publication_run": "51006769695"
   }
 }
